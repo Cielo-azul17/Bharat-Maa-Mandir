@@ -53,7 +53,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 #loader{position:fixed;inset:0;z-index:500;background:var(--ink);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s}
 #loader.done{opacity:0;visibility:hidden}
 .ld{display:flex;flex-direction:column;align-items:center;gap:22px}
-.ld svg{width:96px;height:96px}
+.ld-img{width:min(55.08vw,397.8px);height:auto;display:block;mix-blend-mode:lighten}
 .ld .pet{fill:none;stroke:url(#ldg);stroke-width:1.6;stroke-dasharray:120;stroke-dashoffset:120;animation:pet 1.6s var(--ease) forwards}
 .ld .pet:nth-child(2){animation-delay:.12s}.ld .pet:nth-child(3){animation-delay:.24s}.ld .pet:nth-child(4){animation-delay:.36s}.ld .pet:nth-child(5){animation-delay:.48s}
 @keyframes pet{to{stroke-dashoffset:0}}
@@ -1851,15 +1851,8 @@ html body #vz #vzL::before{content:"";position:absolute;z-index:-1;left:-22%;rig
 
 <div id="loader">
   <div class="ld">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <defs><linearGradient id="ldg" x1="0" x2="1"><stop offset="0" stop-color="#b35d45"/><stop offset=".5" stop-color="#fae7cf"/><stop offset="1" stop-color="#e29a4b"/></linearGradient></defs>
-      <path class="pet" d="M50 80 C38 64 38 40 50 22 C62 40 62 64 50 80Z"/>
-      <path class="pet" d="M50 80 C34 70 24 52 26 36 C40 44 48 60 50 80Z"/>
-      <path class="pet" d="M50 80 C66 70 76 52 74 36 C60 44 52 60 50 80Z"/>
-      <path class="pet" d="M50 80 C34 78 18 70 12 58 C28 56 42 66 50 80Z"/>
-      <path class="pet" d="M50 80 C66 78 82 70 88 58 C72 56 58 66 50 80Z"/>
-    </svg>
-    <div class="ld-t"><span class="bmm"><span class="bh">भारत</span> <span class="maa">मा<i class="cbindu" aria-hidden="true"></i></span> <span class="mandir">मदिर<i class="anu" aria-hidden="true"></i></span></span></div>
+    <img class="ld-img" src="Images/loader-logo.png" alt="भारत मां मंदिर" width="2560" height="1950">
+
     <div class="ld-bar"><i></i></div>
   </div>
 </div>
