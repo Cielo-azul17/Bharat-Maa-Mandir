@@ -1229,6 +1229,11 @@ html body .mmenu .mm-list a.ssgvk:hover{background:rgba(243,196,135,.14)!importa
 
 /* ===================== VISION v5 — editorial portrait layout ===================== */
 html body #vz .vz-word,html body #vz .vz-badge,html body #vz .vz-frame{display:none!important}
+/* laptop only: hide the visualizer overlay, it covered the Seva cards and garbled the Hindi caption */
+@media (min-width:1200px){html body #vz{display:none!important}}
+/* Hindi: the visualizer caption and pills must use Devanagari-capable fonts on every screen size */
+html.lang-hi #vz .vz-right .scr{font-family:'Yatra One',var(--body),serif!important;font-style:normal!important;font-weight:400!important;transform:none!important}
+html.lang-hi #vz .vz-right li{font-family:var(--body),serif!important;font-style:normal!important}
 html body #vz #vzG{position:absolute!important;left:71vw!important;right:auto!important;top:auto!important;bottom:0!important;
   height:min(88vh,calc(52vw*1.245))!important;width:calc(min(88vh,calc(52vw*1.245))/1.245)!important;max-width:none!important;padding:0!important;margin:0!important;overflow:visible!important;display:block!important;background:none!important;z-index:2}
 html body #vz #vzG::before{display:none!important}
