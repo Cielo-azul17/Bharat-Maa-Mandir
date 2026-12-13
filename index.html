@@ -2273,7 +2273,8 @@ function tick(){
 function setIdx(n){st.idx=Math.round(n);st.dragF=0;st.vel=0}
 function step(dir){setIdx(st.idx+dir)}
 let wheelT=0;pin.addEventListener('wheel',e=>{const dx=e.shiftKey?e.deltaY:e.deltaX;if(!e.shiftKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const now=performance.now();if(now-wheelT<380||Math.abs(dx)<4)return;wheelT=now;step(dx>0?1:-1)},{passive:false});
-setInterval(()=>{if(RM||document.hidden)return;const r=sec.getBoundingClientRect();if(r.top>innerHeight*.6||r.bottom<innerHeight*.4)return;step(1)},2000);
+let zsIn=false,zsT=0,zsFirst=false;
+setInterval(()=>{if(RM||document.hidden)return;const r=sec.getBoundingClientRect();const v=!(r.top>innerHeight*.6||r.bottom<innerHeight*.4);const now=performance.now();if(!v){zsIn=false;return}if(!zsIn){zsIn=true;zsT=now;return}if(now-zsT>=(zsFirst?2000:4000)){step(1);zsFirst=true;zsT=now}},100);
 function bd(x,y){st.drag=true;st.lx=x;st.ly=y;st.vel=0;pin.classList.add('drag')}
 function md(x,y){if(!st.drag)return;const dx=x-st.lx,dy=y-st.ly;if(Math.abs(dx)<Math.abs(dy)){st.lx=x;st.ly=y;return}
  const d=dx/(cw*1.1);st.dragF+=d;st.vel=st.vel+(d-st.vel)*.5;st.lx=x;st.ly=y}
